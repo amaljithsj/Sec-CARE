@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <style>
+      .t{font-size:13px;font-weight:bold;fill:#1a1a1a}
+      .b{font-size:11px;fill:#1a1a1a}
+      .s{font-size:9.5px;fill:#555}
+      .l{fill:none;stroke:#444;stroke-width:1.2}
+    </style>
+  </defs>
+  <!-- column headers -->
+  <text x="170" y="22" text-anchor="middle" class="t">CARE-LG (baseline)</text>
+  <text x="530" y="22" text-anchor="middle" class="t">Sec-CARE (proposed)</text>
+  <line x1="360" y1="10" x2="360" y2="390" stroke="#bbb" stroke-dasharray="4 4"/>
+
+  <!-- CARE-LG column -->
+  <g>
+    <rect x="60" y="36" width="220" height="36" rx="5" fill="#f2f2f2" stroke="#888"/>
+    <text x="170" y="52" text-anchor="middle" class="b">Patient features (static snapshot)</text>
+    <text x="170" y="65" text-anchor="middle" class="s">complete-case cohort</text>
+
+    <rect x="60" y="90" width="220" height="36" rx="5" fill="#e8eef7" stroke="#6b85b0"/>
+    <text x="170" y="106" text-anchor="middle" class="b">Risk classifier (MLP / XGBoost)</text>
+    <text x="170" y="119" text-anchor="middle" class="s">label: PCE risk ≥ 7.5 %</text>
+
+    <rect x="60" y="144" width="220" height="36" rx="5" fill="#e8eef7" stroke="#6b85b0"/>
+    <text x="170" y="160" text-anchor="middle" class="b">VAE latent space + k-NN graph</text>
+    <text x="170" y="173" text-anchor="middle" class="s">pullback-metric edge weights</text>
+
+    <rect x="60" y="198" width="220" height="36" rx="5" fill="#e8eef7" stroke="#6b85b0"/>
+    <text x="170" y="214" text-anchor="middle" class="b">Dijkstra with rule pruning (SRA)</text>
+    <text x="170" y="227" text-anchor="middle" class="s">static ICD-10 rules; GA fallback (Tier 2)</text>
+
+    <rect x="60" y="252" width="220" height="36" rx="5" fill="#e8eef7" stroke="#6b85b0"/>
+    <text x="170" y="268" text-anchor="middle" class="b">Clingo certificate of target</text>
+    <text x="170" y="281" text-anchor="middle" class="s">Tier 1 / Tier 2 / Tier 3</text>
+
+    <rect x="60" y="306" width="220" height="40" rx="5" fill="#fff6e0" stroke="#c49a2c"/>
+    <text x="170" y="323" text-anchor="middle" class="b">Lower-risk target profile</text>
+    <text x="170" y="337" text-anchor="middle" class="s">+ intervention classes (single step)</text>
+
+    <path class="l" d="M170 72 V88" marker-end="url(#ar)"/>
+    <path class="l" d="M170 126 V142" marker-end="url(#ar)"/>
+    <path class="l" d="M170 180 V196" marker-end="url(#ar)"/>
+    <path class="l" d="M170 234 V250" marker-end="url(#ar)"/>
+    <path class="l" d="M170 288 V304" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- Sec-CARE column -->
+  <g>
+    <rect x="420" y="36" width="220" height="36" rx="5" fill="#f2f2f2" stroke="#888"/>
+    <text x="530" y="52" text-anchor="middle" class="b">Patient profile (tri-state inputs)</text>
+    <text x="530" y="65" text-anchor="middle" class="s">known / known-absent / unknown → branch</text>
+
+    <rect x="420" y="90" width="220" height="36" rx="5" fill="#e6f2ea" stroke="#5f9a72"/>
+    <text x="530" y="106" text-anchor="middle" class="b">M1  Knowledge base + temporal ASP</text>
+    <text x="530" y="119" text-anchor="middle" class="s">admissible regimens per stage</text>
+
+    <rect x="420" y="144" width="150" height="36" rx="5" fill="#e6f2ea" stroke="#5f9a72"/>
+    <text x="495" y="160" text-anchor="middle" class="b">M3  Sequential planner</text>
+    <text x="495" y="173" text-anchor="middle" class="s">weeks 12 / 24 / 52</text>
+
+    <rect x="590" y="144" width="110" height="36" rx="5" fill="#e6f2ea" stroke="#5f9a72"/>
+    <text x="645" y="160" text-anchor="middle" class="b">M2  SCM</text>
+    <text x="645" y="173" text-anchor="middle" class="s">trial-anchored effects</text>
+
+    <rect x="420" y="198" width="220" height="36" rx="5" fill="#e6f2ea" stroke="#5f9a72"/>
+    <text x="530" y="214" text-anchor="middle" class="b">M4  Independent temporal verifier</text>
+    <text x="530" y="227" text-anchor="middle" class="s">full trajectory, named violations</text>
+
+    <rect x="420" y="252" width="220" height="36" rx="5" fill="#e6f2ea" stroke="#5f9a72"/>
+    <text x="530" y="268" text-anchor="middle" class="b">M5  Uncertainty and robustness</text>
+    <text x="530" y="281" text-anchor="middle" class="s">set-based propagation, robustness class</text>
+
+    <rect x="420" y="306" width="220" height="40" rx="5" fill="#fff6e0" stroke="#c49a2c"/>
+    <text x="530" y="323" text-anchor="middle" class="b">Verified 3-stage treatment plan</text>
+    <text x="530" y="337" text-anchor="middle" class="s">predicted BP / lipids + robustness label</text>
+
+    <rect x="420" y="358" width="220" height="28" rx="5" fill="#ffffff" stroke="#999" stroke-dasharray="4 3"/>
+    <text x="530" y="376" text-anchor="middle" class="s">M6  Benchmark evaluation — protocol only, not run</text>
+
+    <path class="l" d="M530 72 V88" marker-end="url(#ar)"/>
+    <path class="l" d="M495 126 V142" marker-end="url(#ar)"/>
+    <path class="l" d="M570 162 H588" marker-end="url(#ar)" marker-start="url(#ar)"/>
+    <path class="l" d="M495 180 V196" marker-end="url(#ar)"/>
+    <path class="l" d="M530 234 V250" marker-end="url(#ar)"/>
+    <path class="l" d="M530 288 V304" marker-end="url(#ar)"/>
+    <path class="l" d="M530 346 V356" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+  </g>
+</svg>

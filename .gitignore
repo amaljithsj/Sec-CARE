@@ -1,0 +1,54 @@
+﻿# Python virtual environments
+.venv/
+.venv-seccare/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Separate research project
+CARE-LG/
+CARE-LG_paper_main_final*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+.ipynb_checkpoints/
+
+# Claude local session data
+.claude/projects/
+.claude/history.jsonl
+
+# LaTeX generated files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out
+
+# Local research agent configurations
+.agents/
+.claude/
+
+# Local research state and skill configuration
+research-state.md
+skills-lock.json
+
