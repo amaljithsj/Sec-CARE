@@ -178,3 +178,8 @@ The four statuses are counted separately in the status distribution, with E1 = E
 - since the implementation report, only `eval_synthetic_patients.json` and `test_eval_acceptance.py` changed under `sec_care/` and `tests_seccare/`.
 
 **Acceptance status:** M6.3-1 meets its acceptance criteria and is ready for your acceptance. M6.3-2 is not started.
+
+## 11. Addendum (2026-12-29)
+- Closure verification: `phase10_m6_3_1_closure_report.md`.
+- §1's statement that no root Git repository exists is historical: the project lead created one on 2026-12-23 (`7188693`).
+- No content above is changed.

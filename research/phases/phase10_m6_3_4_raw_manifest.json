@@ -1,0 +1,206 @@
+{
+ "files": [
+  {
+   "bytes": 3614720,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:19Z",
+   "file": "xpt/P_DEMO.xpt",
+   "http_status": 200,
+   "sha256": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt"
+  },
+  {
+   "bytes": 89096,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:20Z",
+   "file": "doc/P_DEMO.htm",
+   "http_status": 200,
+   "sha256": "6ac8f9b394615b8b53e1de3bc089c51bd8f1004c01efb746e303476c1f918b86",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.htm"
+  },
+  {
+   "bytes": 1039840,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:22Z",
+   "file": "xpt/P_BPXO.xpt",
+   "http_status": 200,
+   "sha256": "5edbcb81e99fe8dad38deb8b642570278b200c525d88ffa29ae3ceb4dd38bde4",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPXO.xpt"
+  },
+  {
+   "bytes": 31254,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:22Z",
+   "file": "doc/P_BPXO.htm",
+   "http_status": 200,
+   "sha256": "779e66535b7c4b99c5748143e56c1354f0191f1d1b25bc267b284a2fbf853338",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPXO.htm"
+  },
+  {
+   "bytes": 294000,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:23Z",
+   "file": "xpt/P_TCHOL.xpt",
+   "http_status": 200,
+   "sha256": "759cd9c408b5d1b91f6cfb5d5e67920a301f7478c0e90ce7adf4bbd277a45ac8",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TCHOL.xpt"
+  },
+  {
+   "bytes": 21929,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:24Z",
+   "file": "doc/P_TCHOL.htm",
+   "http_status": 200,
+   "sha256": "bb5deb1fa61cfe0a9af61214a9ad8d084e7760faaf99f31e46ecce6a75aa9dcc",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TCHOL.htm"
+  },
+  {
+   "bytes": 294000,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:25Z",
+   "file": "xpt/P_HDL.xpt",
+   "http_status": 200,
+   "sha256": "04a344f00fe34b3dc4202ee9e47cf61e67d1f985d7c9ece228e25caa85c7fbd7",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_HDL.xpt"
+  },
+  {
+   "bytes": 20331,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:26Z",
+   "file": "doc/P_HDL.htm",
+   "http_status": 200,
+   "sha256": "b3accb126590ede821926b7adbb5a2daab14d05f12ac17b102e5fdfc7d8c440d",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_HDL.htm"
+  },
+  {
+   "bytes": 167600,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:27Z",
+   "file": "xpt/P_GHB.xpt",
+   "http_status": 200,
+   "sha256": "dac9e423f56041c2ec46486cb16be16d3347e0a81a575985882ffad5a60e1195",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_GHB.xpt"
+  },
+  {
+   "bytes": 15947,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:27Z",
+   "file": "doc/P_GHB.htm",
+   "http_status": 200,
+   "sha256": "02029f063fdae928efef2a29f4fefb90b807e3e6d1e1ab1fb02e20a0d07fc84f",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_GHB.htm"
+  },
+  {
+   "bytes": 3420640,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:30Z",
+   "file": "xpt/P_BIOPRO.xpt",
+   "http_status": 200,
+   "sha256": "f242cb9f9da5787f77d81ffb02822350e01cea4adf072d23bc96eb008182010c",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BIOPRO.xpt"
+  },
+  {
+   "bytes": 203859,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:30Z",
+   "file": "doc/P_BIOPRO.htm",
+   "http_status": 200,
+   "sha256": "ec7c2a15c1a114f907cc61f003b4c1218e625c4cbce2eadfa1e974d3bf4e38b5",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BIOPRO.htm"
+  },
+  {
+   "bytes": 16154000,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:39Z",
+   "file": "xpt/P_RXQ_RX.xpt",
+   "http_status": 200,
+   "sha256": "0ee30345ccfee5ce0ff55e51fca4dec7389d3a8e985c59485d13400e9ec2ee2e",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_RXQ_RX.xpt"
+  },
+  {
+   "bytes": 89943,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:40Z",
+   "file": "doc/P_RXQ_RX.htm",
+   "http_status": 200,
+   "sha256": "61fd01fba7680136125d63d4fdf86aa08f12b47057a68709ac34a8a51087f0e6",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_RXQ_RX.htm"
+  },
+  {
+   "bytes": 1184720,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:41Z",
+   "file": "xpt/P_KIQ_U.xpt",
+   "http_status": 200,
+   "sha256": "e1f6cc9b6b06c826731b453a77c8b44acd53f03e254f1a0690a0c6e3598d2e15",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_KIQ_U.xpt"
+  },
+  {
+   "bytes": 59193,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:42Z",
+   "file": "doc/P_KIQ_U.htm",
+   "http_status": 200,
+   "sha256": "97eee0c2c04ee2a14b011df10d673734c09f32fff41c631583afeb35adcc538c",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_KIQ_U.htm"
+  },
+  {
+   "bytes": 899520,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:43Z",
+   "file": "xpt/P_BPQ.xpt",
+   "http_status": 200,
+   "sha256": "88af3557dd185cee2533c94c5302b361e89a54eb50754704f35d4e8120868c02",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPQ.xpt"
+  },
+  {
+   "bytes": 37381,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:44Z",
+   "file": "doc/P_BPQ.htm",
+   "http_status": 200,
+   "sha256": "b6f6aa781d1c1b220fc58daeaeb5bd372840e6169cb8bd880d0ccb43210ab7d8",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPQ.htm"
+  },
+  {
+   "bytes": 3361520,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:46Z",
+   "file": "xpt/P_DIQ.xpt",
+   "http_status": 200,
+   "sha256": "79153f799fc2171792771c4aa250029c62807f14915f1f81405b03233b1e5ae3",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DIQ.xpt"
+  },
+  {
+   "bytes": 101034,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:47Z",
+   "file": "doc/P_DIQ.htm",
+   "http_status": 200,
+   "sha256": "35db59bda8e3cb5409ee3877096b8cb473481532def2b3df9264b5254508e04a",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DIQ.htm"
+  },
+  {
+   "bytes": 3372240,
+   "content_type": "text/plain",
+   "downloaded_utc": "2026-12-29T05:38:48Z",
+   "file": "xpt/RXQ_DRUG.xpt",
+   "http_status": 200,
+   "sha256": "a872fb3c7ce589971e603a6266bbd07f09e15d11bab2e3f574c56529081e4bbe",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1988/DataFiles/RXQ_DRUG.xpt"
+  },
+  {
+   "bytes": 275026,
+   "content_type": "text/html",
+   "downloaded_utc": "2026-12-29T05:38:52Z",
+   "file": "doc/RXQ_DRUG.htm",
+   "http_status": 200,
+   "sha256": "9ee88624f449d53d76eb9b1ecb911c7e6af5607137814d8277ed074a3f6378e6",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1988/DataFiles/RXQ_DRUG.htm"
+  }
+ ],
+ "release": "NHANES 2017-March 2020 pre-pandemic public-use (P_ files); RXQ_DRUG 1988-2020 drug information",
+ "source_page": "https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Cycle=2017-2020",
+ "terms": "NCHS public-use data terms reviewed and accepted by the project lead (gate G4, 2026-12-29)",
+ "user_agent": "research-client"
+}

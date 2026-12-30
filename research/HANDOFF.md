@@ -2,7 +2,10 @@
 **Project:** Sequential Causal Algorithmic Recourse (Sec-CARE)  
 **Baseline Repository:** [CARE-LG/](file:///C:/AI_Research/CARE-LG) (Frozen Baseline)  
 **Active Working Directory:** `C:\AI_Research`  
-**Current Phase:** Phase 10 — Implementation (**M1–M5 accepted; M6.1 protocol rev 3.1 accepted and frozen; M6.2 documentation-complete and CLOSED (2026-12-08); D-M6-08 and D-M6-18 (Option A) accepted; M6.3 not started and NOT authorized**)  
+**Current Phase:** Phase 10 — Implementation (**M1–M5 accepted; M6.1 frozen; M6.2 CLOSED; M6.3-1 ACCEPTED and CLOSED; M6.3-2 implemented; M6.3-4 NHANES ingestion implemented and validated (2026-12-29) under G3/G4/G5; B5 (G2), pilot (G6), scenario budget (G7) and main run (G8) NOT authorized**)  
+*(Previous value: "M1–M5 accepted; M6.1 frozen; M6.2 CLOSED; M6.3-1 ACCEPTED and CLOSED (2026-12-29); M6.3-2 implemented on synthetic records (2026-12-29); B5, NHANES download, pilot and main run NOT authorized")*  
+*(Previous value: "M1–M5 accepted; M6.1 frozen; M6.2 CLOSED; M6.3-1 implemented, acceptance-reviewed and closure-verified (2026-12-29), formal closure pending the project lead; M6.3-2 specified, NOT authorized; B5, NHANES download, pilot and main run NOT authorized")*  
+*(Previous value: "M1–M5 accepted; M6.1 protocol rev 3.1 accepted and frozen; M6.2 documentation-complete and CLOSED (2026-12-08); D-M6-08 and D-M6-18 (Option A) accepted; M6.3 not started and NOT authorized")*  
 *(Previous value: "Phase 10 — Implementation (M1 and M2 accepted with documented limitations; **M1–M5 accepted; M6.1 protocol rev 3.1 accepted and frozen; M6.2 pre-download feasibility closed (documentation only). Protocol position: Option A; B-struct conditional. M6.3 NOT authorized**)")*  
 *(Previous value: "… M2 implemented and verified … stopped for review before M3")*  
 *(Previous value: "Milestone 1 corrected and verified … M2 planned, not authorized")*  
@@ -497,3 +500,120 @@ When authorized by the user to begin **Phase 10 — Milestone 1**:
 - **Full suite 1,420 passed** (90 M6.3-1 tests); 14-patient determinism byte-identical.
 - Synthetic software conformance only, not clinical validation.
 - **M6.3-1 ready for acceptance; M6.3-2 not started** (pending authorization).
+
+**Update 2026-12-29 (M6.3-1 closure verification; M6.3-2 specification; documentation only):**
+- **M6.3-1:** implementation report and acceptance review agree; 1,420 tests collected (1,330 + 90); L-M6.3-01 re-verified against the code; protected files unchanged. Stale notes corrected by addendum (root Git now exists, created by the project lead 2026-12-23; architecture §7 `runtime_s`). Report: `phases/phase10_m6_3_1_closure_report.md`. **Closure-verified; formal closure awaits the project lead.**
+- **M6.3-2:** specification `phases/phase10_m6_3_2_specification.md`: mapping and cohort rules; fail-closed `PENDING_*` handling for open decisions. Open decisions **D-M6.3-05…15** (fenofibric acid, ARNI, glycemic baseline, DIQ010 borderline, fibrate-use-unknown finding, BP-relevance operationalisation, valid BP reading, IDMS, deviation wording, unspecified statins, past-30-days timing) are in `phases/phase10_m6_3_decision_register.md`.
+- **Implementation of M6.3-2 NOT started; requires approval.** No code changed; no data, B5, pilot or experiment.
+
+**Update 2026-12-29 (project lead decisions):**
+- **M6.3-1 ACCEPTED and CLOSED.**
+- **M6.3-2 approved** for synthetic-only implementation.
+- **Approved mapping decisions:**
+  - D-M6.3-05: fenofibric acid → NON_REPRESENTABLE;
+  - D-M6.3-06: sacubitril/valsartan → NON_REPRESENTABLE, never ARB;
+  - D-M6.3-07: unsupported glycemic regimens → NON_REPRESENTABLE;
+  - D-M6.3-08: DIQ010 = 3 → UNKNOWN.
+
+**Update 2026-12-29 (M6.3-2 implemented, synthetic only):**
+- `sec_care/eval/mapping.py` and `cohort.py` created; raw-record mode added to `run.py`; 18-record synthetic raw fixture.
+- **92 focused tests pass; full suite 1,512 passed** (0 failed, 0 skipped; exit code 0). Raw CLI run deterministic.
+- Synthetic software conformance only, not clinical validation.
+- **Open:** D-M6.3-10…17, with interim rules in code. D-M6.3-16 (ezetimibe etc.) and D-M6.3-17 (other thiazide agents) are new.
+- **Gates G2–G8 unchanged.** M1–M5, M6.1 and CARE-LG unchanged.
+- **Next:** none authorized.
+
+**Update 2026-12-29 (M6.3 decision resolution):**
+- D-M6.3-09…17 resolved or dispositioned from NHANES documentation (P_BPQ, P_BPXO, P_RXQ_RX, RXQ_DRUG, P_BIOPRO, creatinine method files). See `phases/phase10_m6_3_decision_register.md` §R.
+- **Resolved:**
+
+| Decision | Resolution |
+|---|---|
+| D-M6.3-11 | BP readings: every released reading is valid; NCHS edits enforced |
+| D-M6.3-12 | Creatinine "standardized against ID/MS" |
+| D-M6.3-14 | Unspecified statin → tier 1 with label |
+| D-M6.3-16 | Ezetimibe and other lipid agents → NON_REPRESENTABLE |
+| D-M6.3-17 | Other thiazide agents stay NON_REPRESENTABLE |
+| D-M6.3-10 | BP relevance = RXQ BP-lowering drug or BPQ050A = 1 |
+| D-M6.3-09 | Recorded limitation |
+
+- **Evidence gap, kept as a labelled assumption:** D-M6.3-15 (past 30 days = current use).
+- **Deviation log** `phases/phase10_m6_deviation_log.md`: entries DL-01 (BP relevance), DL-02 (non-BP NON_REPRESENTABLE reasons) and DL-03 (D-M6-08 breakdown). *(Was: all PROPOSED, needing sign-off; approved 2026-12-29, see next entry.)*
+- **Tests:** focused 110 passed; full suite 1,530 passed, 0 failed, 0 skipped (342.9 s); exit code 0.
+- **Superseded:** the "Open: D-M6.3-10…17" line of the previous entry.
+- **Gates G2–G8 unchanged.** M1–M5, M6.1 and CARE-LG unchanged.
+
+**Update 2026-12-29 (deviation log approved, project lead):**
+- **DL-01, DL-02 and DL-03 APPROVED** (2026-12-29), before any outcome was computed. Wording unchanged; documentation only.
+- D-M6.3-10 and D-M6.3-13 are now fully resolved.
+- No M6.3 mapping decision remains open.
+- **Carried, not blocking:** D-M6-19, D-M1-ESCAL-PROVISIONAL, L-M6.3-01.
+- **Next required gates (M6.3-4 ingestion):** G3 (pandas, D-M6-10), G4 (NCHS data-use terms, accepted by the project lead personally) and G5 (download authorization). G2 (B5) and G6–G8 are also unchanged and not authorized.
+
+**Update 2026-12-29 (M6.3-4 NHANES ingestion, validation only):**
+- **Authorizations used:** G3 (pandas pinned), G4 (NCHS terms accepted by the project lead), G5 (download).
+- **Downloaded** the combined 2017–March 2020 pre-pandemic release: 11 XPT files (≈ 33.8 MB) plus 11 codebooks, all HTTP 200, hashes in `phases/phase10_m6_3_4_raw_manifest.json`. Raw data lives in `data/` and is excluded from Git.
+- **New:** `sec_care/eval/ingest.py` (manifest verification, XPT loading, SEQN merge, Multum medication classification, ingestion report) and `tests_seccare/test_eval_ingest.py`. `cohort.py` / `mapping.py` are reused, not duplicated.
+- **Merge integrity:** 15,560 participants; no unmatched or duplicate SEQN; no participant lost; 0 contract errors; 0 invalid M1 profiles.
+- **Cohort flow (data availability, NOT outcomes):** N_elig **2,905**; EVALUABLE 1,570; NON_REPRESENTABLE 1,276; INSUFFICIENT_INFORMATION 59. Counts reconcile to 15,560.
+- **Defect found and fixed (D-M6.3-18):** Multum category membership does not establish an antihypertensive indication (tamsulosin, acetazolamide). Eligibility now requires categories 42 / 56 / 48 / 156 or BPQ050A = 1; other agents still block representability; 141 participants are undetermined and flagged `PENDING_D-M6.3-18`.
+- **Needs approval:** **DL-01a** (amends DL-01), PROPOSED in `phases/phase10_m6_deviation_log.md`.
+- **Tests:** focused 180 passed; full suite 1,600 passed, 0 failed, 0 skipped (339.5 s); exit code 0.
+- **No evaluation:** no pilot, B5 or main run; no E1 / E1-any / RQ2 / RQ3 / RQ4 and no outcome table.
+- Report: `phases/phase10_m6_3_4_ingestion_report.md`. M1–M5, M6.1 and CARE-LG unchanged.
+
+**Update 2026-12-29 (G6 preparation only — no pilot run):**
+- **Proposed plan:** `phases/phase10_m6_3_5_pilot_plan.md` (M6.3-5 / gate G6): selection rule PILOT-SEL-1, pilot inputs/outputs/checks, failure criteria and the G6 approval checklist. **PROPOSED, not authorized, not executed.**
+- **Reproducibility verified:** ingestion re-run from the same raw manifest into a clean directory — `raw_records.jsonl`, `mapping_records.jsonl`, `cohort_flow.csv` and `ingestion_report.json` all byte-identical (SHA-256 equal), exit code 0. Deterministic pilot selection is therefore possible with no RNG.
+- **One unresolved decision blocks the pilot: D-M6.3-18 via DL-01a** (fail-closed gate in `run.evaluate_raw`; 141 records flagged). D-M6.3-02/03, D-M6.3-15, D-M6-19, D-M1-ESCAL-PROVISIONAL, L-M6.3-01 and D-M6-12/14 do **not** block it.
+- **Harness gaps found (not yet implemented, need approval):** no `pilot` mode (`main` would demand the scenario budget the pilot is meant to inform); `run.write_tables` would emit E1 / CI tables, which §4.5 forbids for a pilot; ingestion writes JSONL while the runner expects `{"records": …}`.
+- **Feasibility signal (counts only):** every one of the 1,570 EVALUABLE participants has 7–12 UNKNOWN mapped inputs; seven fields are UNKNOWN for all of them. Frozen §4.4's "S0 may be small" risk is live; no scenario count was enumerated.
+- **No outcome computed:** no pilot, no B5/G2, no scenario budget/G7, no main run/G8; no E1 / E1-any / RQ1–RQ4 and no outcome table. Full regression not rerun.
+
+**Update 2026-12-29 (G6 decision review + pilot implementation plan; no pilot run):**
+- **ARNI conflict checked and dismissed:** DL-01a (eligibility) and the approved D-M6.3-06 (NON_REPRESENTABLE, never ARB) act on different tiers. `parse_medications` applies a product-level ARNI rule and `continue`s before the ingredient loop, so valsartan can never contribute the letter `B`. Verified on real data: 11 ARNI records, 5 ELIGIBLE, all 5 NON_REPRESENTABLE with `BP_AGENT_OUTSIDE_ACTION_SPACE:ARNI`, **0 EVALUABLE**; the other 6 excluded for core-input reasons only. *(Note: the sacubitril/valsartan approval is D-M6.3-06; D-M6.3-02 is the B5 decision.)*
+- **Multum categories verified verbatim** in the downloaded `RXQ_DRUG.htm`: 42 ACE inhibitors, 56 angiotensin II inhibitors, 48 calcium channel blocking agents, 156 thiazide and thiazide-like diuretics, with 41 and 55 as the separate indication-defined categories that justify DL-01a.
+- **New latent decision D-M6.3-19:** Multum category 342 RENIN INHIBITORS is unmapped (would classify as `OTHER`). **0 aliskiren rows in this release, so no count changes**; it would matter for the pooled-cycle cohort D2. Fix proposed, not implemented. Does not block G6.
+- **Pilot harness implementation plan** added as §12 of `phases/phase10_m6_3_5_pilot_plan.md`: new `sec_care/eval/pilot.py`, 3-line `config.py` change, surgical `run.py` split so pilot mode never reaches `estimands`, new `tests_seccare/test_eval_pilot.py`. Not implemented.
+- **Carried decisions vs gates (§13 of the plan):** only DL-01a blocks G6. D-M6-19 does not block but drives cost - `dialysis` is UNKNOWN for 1,530 of 1,570 evaluable records, so nearly every patient carries a dialysis branch. D-M1-ESCAL-PROVISIONAL, D-M6.3-15 and L-M6.3-01 affect reporting, not execution.
+- **No outcome computed; nothing committed.** No pilot, B5/G2, budget/G7 or main run/G8. Full suite not rerun.
+
+**Update 2026-12-29 (M6.3-5 pilot harness implemented; pilot NOT executed):**
+- **New:** `sec_care/eval/pilot.py` (PILOT-SEL-1, validated JSONL adapter, selection freeze, pilot input builder) and `tests_seccare/test_eval_pilot.py` (33 tests).
+- **Changed:** `sec_care/eval/config.py` (`MODES` gains `"pilot"`; pilot allows `scenario_budget = None` and requires `methods == ("B0",)`; wall-clock stop fields), `sec_care/eval/run.py` (`write_tables` raises in pilot mode; `pilot_patient_view` drops every E1 field; feasibility tables + `defects.json`; `PilotStopped` -> exit 3; manifest `milestone M6.3-5`), `tests_seccare/test_eval_config.py` (one case: `mode="pilot"` is now authorized, so the unknown-mode case uses `mode="dry-run"`).
+- **Selection frozen (generated, not evaluated):** pool 1,570 EVALUABLE -> **100 unique ids**; stage A 28 (every fillable coverage cell, 0 unfilled), stage B 72; `selection_sha256 ac1945a405c7cdbc8c631811d6245737ecf3886c8f2b189ea30ece191d36888d`; `source_sha256 0645cdd4ff5821726714e3e4e4dee063c2e5ed0c184f6c342463939f7d5da32f`. Re-running the selector reproduced both output files byte-for-byte. Files live under `data/` (outside Git); hashes are recorded in `phases/phase10_m6_3_5_pilot_plan.md` §14.
+- **No-outcome guarantee is structural:** pilot mode never reaches `estimands` (`write_tables` raises), `pilot_patients.jsonl` carries no `e1_success` / `e1_any_success`, and tests assert no `e1*.csv`, no `status_distribution*.csv` and no stratum table is produced.
+- **Tests:** focused 33 + 218 passed; full regression **1,633 passed in 396.5 s, exit 0** (one clean run).
+- **Still blocking execution:** **DL-01a approval** (the fail-closed gate refuses a non-synthetic run while 141 records carry `D-M6.3-18`) and the one-line `cohort.process` flag removal that follows it. D-M6.3-19 open and latent.
+- M1-M5, the frozen M6.1 plan and CARE-LG unchanged; nothing committed. No pilot, B5/G2, budget/G7 or main run/G8.
+
+**Update 2026-12-29 (G6 100-patient feasibility pilot EXECUTED; stopped for G7):**
+- **Executed** `run.py` in `pilot` mode on the 100 frozen ids: **exit 0, 42 m 30 s, 100/100 patients, stop rule did not fire**. Report: `phases/phase10_m6_3_5_pilot_report.md`.
+- **Applicability: S0 = 0, S1 = 100.** Every selected patient needs at least one branch; frozen §4.4's "S0 may be small" risk is observed fact.
+- **Scenarios:** 2,226 total; min 6, median 24, max 216 (24 covers 94 % of patients, 48 → 98 %, 72 → 99 %). Enumeration alone takes 0.7 s for 100 patients.
+- **Runtime:** per patient median 17.1 s, mean 25.5 s, max 545.3 s; per scenario mean 1.14 s. **The scenario count is a poor proxy for runtime** — the 545 s patient has 48 scenarios while the 216-scenario patient took 90 s. Key input to G7.
+- **Defects:** 0 evaluation errors, 0 statuses outside frozen §6, 0 `VERIFICATION_FAILED`, 0 contract errors; 2,166 scenarios independently M4-re-checked as VERIFIED. **One model-specification finding:** `seqn-109712` (SBP 199/120, treatment-naive) returns `MODEL_SPECIFICATION_CONFLICT` in all 12 scenarios — a legitimate §6 status, recorded for G7/G8 scoping, not diagnosed (M1 is frozen).
+- **Correction recorded:** DL-01a does **not** block the pilot. The fail-closed gate scans the run's own input, and none of the 100 selected records is pending; all 141 DL-01a-affected records carry an unestablished BP agent and so could never be EVALUABLE (overlap with the selection: 0). **DL-01a is still required before G8.**
+- **Fixed before execution:** `pilot_input.json`'s `selection_sha256` was computed in SEQN order instead of selection order, so the input was not bound to the frozen selection (`pilot.py`; new test; selection regenerated — the 100 ids and `ac1945a4…` unchanged). **Fixed after execution:** the manifest's hard-coded `input_kind: "synthetic_raw_records"`, now `real_raw_records` for pilot/main; the executed manifest still shows the stale label.
+- **No outcome produced:** no `e1*.csv`, no `status_distribution*.csv`, no stratum table, no `e1_success` field (0 matches), no CI, no comparator, no hypothesis test.
+- **Outstanding:** the §9.5 determinism re-run (not yet done, ~42 min), DL-01a, D-M6.3-19, D-M6-19, and the **G7 budget value**. G2 and G8 remain closed.
+
+**Update 2026-12-29 (G7 scenario-budget recommendation; nothing executed):**
+- **Cohort-wide scenario enumeration** (M1 `readiness()` only — no planner, verifier, M5, status or outcome): all **1,570 EVALUABLE records in 12.5 s**. **S0 = 0, S1 = 1,570.** Scenarios: min 6, median 24, mean 22.4, **max 216**, **total 35,106**. Distribution: 6×19, 12×632, 18×2, 24×760, 36×3, 48×141, 72×1, 96×1, 108×2, 144×1, 216×8.
+- **Branch keys:** `alt3x` 1,570, `hepatic_failure` 1,570 (the frozen §4.4 ALT-ULN gap), `dialysis` 1,530 (**D-M6-19**), `pregnant` 721, `stage2` 299, `diabetic` 55, `aki` 21, `egfr_band` 11, `k_band` 11.
+- **Cost:** 1.14 s/scenario and 25.5 s/patient from the pilot both project to **≈ 11.1 h single-threaded** for the main run. **Exhaustive enumeration is feasible; no patient need be excluded.**
+- **Recommendation: budget = 256 scenarios/patient** (0 of 1,570 incomplete; all 35,106 scenarios evaluated; 1.19× headroom over the observed max). Alternatives 216 (zero headroom) and 864 (4×). Any value >= 216 gives an identical evaluation, so the decision is low-risk. 24 would make **157 records (10.0 %)** INCOMPLETE and 48 would make **13 (0.83 %)**; both are rejected as unnecessary given feasibility, and the 13 heavy records are named in the recommendation.
+- **Runtime caveat:** runtime is **not** proportional to scenario count (the 545 s pilot patient had 48 scenarios; the 216-scenario patient took 90 s), so a count budget bounds per-patient work, not wall time.
+- **No partial evaluation possible:** an over-budget patient has **zero** scenarios evaluated (`run.evaluate_patient` guards the loop), and `status.aggregate_patient` raises if an INCOMPLETE patient carries any scenario; E1 and E1-any are both False. Test-pinned.
+- Document: `phases/phase10_m6_3_6_scenario_budget_recommendation.md`. **No budget set; G7 awaits approval. G8 not requested.** Frozen protocol and estimands unchanged.
+
+**Update 2026-12-30 (G8 main evaluation EXECUTED; Phases 3–5 complete; nothing committed):**
+- **Executed** under explicit project-lead approval: `run.py --config …/main/main_config.json --patients …/main/main_input.json --out …/main/run`. **11 h 18 m 20 s, exit 0.** Artefacts in `data/processed/nhanes_2017_2020/main/run/` (outside Git): `manifest.json`, `run_info.json`, `patients.jsonl` (148 MB), `mapping_records.jsonl`, 5 tables.
+- **Reproduced readiness exactly:** 15,560 records → N_elig **2,905** → **1,570** EVALUABLE / 1,276 NON_REPRESENTABLE / 59 INSUFFICIENT; **35,106** scenarios (median 24, max 216); **0** over the 256 budget, **0** incomplete.
+- **Zero defects:** 0 evaluation errors, **0 VERIFICATION_FAILED** (34,038/34,038 plans re-verified), 0 out-of-vocabulary statuses, `pending_decisions []`. All 7 output hashes recomputed identically; frozen md5 `e076fcc2…` unchanged; CARE-LG `git status --porcelain` → 0.
+- **E1 0.3614 [0.3442, 0.3791]; E1-any 0.4086 [0.3909, 0.4266]** over N_elig. **E2 not computed** (no comparator **and** C = ∅ because S0 = 0) — D-M6-18 Option A, no replacement invented, **no confirmatory result reported**. S2 unavailable.
+- **M5:** 61.4 % robustly verified at c = 2 (82.2 % at c = 1); goal-robust 4.0 % of target-met scenarios at c = 2; **robust-and-successful 658/2,905 = 0.2265 [0.2117, 0.2421]** — the key qualification.
+- **Failure boundaries are exact:** baseline DBP < 60 ⇔ NO_ADMISSIBLE_TRAJECTORY (44/44); all MODEL_SPECIFICATION_CONFLICT patients treatment-naive with severe hypertension. `violated_rules` empty → mechanisms read from rule text, not the artefact; UNSAT-core export is future work #2.
+- **DL-05 recorded:** manifest milestone/disclaimer inherited the M6.3-1/M6.3-2 raw-mode defaults. Metadata only; executed artefact preserved; `run.py` fixed + `test_main_mode_manifest_is_labelled_m6_3_7_not_synthetic` added. **No re-run.**
+- **Documents:** `phases/phase10_m6_3_7_g8_results.md` (new, Phase 3); `reports/SECCARE_FINAL_REPORT.md` abstract/§11/§13 written; `reports/SECCARE_SLIDES.md` (new, 18 slides); `reports/SECCARE_VIVA_QA.md` §F (Q27–Q38); `COMPLETION_CHECKLIST.md` G8 evidence block; `phase10_m6_deviation_log.md` DL-05.
+- **Still open:** D-M6.3-19 (latent, 0 participants), D-M6-19, D-M1-ESCAL-PROVISIONAL, D-M6.3-15, L-M6.3-01, comparator/B5 design. **G2/B5 and target-140 remain closed.** Nothing committed or pushed.
