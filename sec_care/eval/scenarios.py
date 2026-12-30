@@ -99,6 +99,19 @@ def analysis_set(enum: Enumeration) -> str:
     return "S0" if enum.assignments == ((),) else "S1"
 
 
+APPROVED_SCENARIO_BUDGET = 256
+"""D-M6-16 / D-M6.3-03: scenario-count budget APPROVED by the project lead at 256 on 2026-12-29 (G7).
+
+Evidence: `phase10_m6_3_6_scenario_budget_recommendation.md`. The cohort-wide enumeration found a maximum of 216
+scenarios over all 1,570 EVALUABLE records, so at 256 every patient is evaluated exhaustively and none is
+SCENARIO_EVALUATION_INCOMPLETE. The value is a resource ceiling, never a sampling device: enumeration stays
+exhaustive, and an over-budget patient has ZERO scenarios evaluated (never truncated or partially evaluated).
+"""
+
+
 def budget_exceeded(n_unique: int, budget: Optional[int]) -> bool:
-    """Deterministic scenario-count rule (Decision 3). None = no budget (synthetic mode only)."""
+    """Deterministic scenario-count rule (Decision 3). None = no budget (synthetic / pilot mode only).
+
+    Compares the DE-DUPLICATED admissible count before any method call, so an over-budget patient is classified
+    without evaluating a single scenario (frozen §4.4: never summarized from a partial set)."""
     return budget is not None and n_unique > budget

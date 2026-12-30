@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, Optional
 
 AUTHORIZED_METHODS = ("B0",)          # B5 and other comparators are not authorized in M6.3-1
-MODES = ("synthetic", "main")
+MODES = ("synthetic", "main", "pilot")   # "pilot" = M6.3-5 feasibility only (frozen §4.5); no outcome tables
 
 
 def canonical_json(obj: Any) -> str:
@@ -31,6 +31,9 @@ class EvalConfig:
     run_m5: bool = True
     m5_c_values: tuple[float, ...] = (1.0, 2.0)
     mode: str = "synthetic"                   # "main" requires an explicit budget (never silently unlimited)
+    # M6.3-5 pilot stop rule (wall clock). Only read in pilot mode; an abort is a feasibility result, not a failure.
+    pilot_stop_seconds_patient: Optional[int] = 1800
+    pilot_stop_seconds_total: Optional[int] = 28800
 
     def validate(self) -> None:
         if self.mode not in MODES:
@@ -44,6 +47,15 @@ class EvalConfig:
             raise ValueError("scenario_budget must be a positive integer or None")
         if self.mode == "main" and self.scenario_budget is None:
             raise ValueError("main mode requires an explicit scenario_budget (D-M6-16, fixed from the pilot)")
+        if self.mode == "pilot":
+            # frozen §4.5: feasibility only. The budget value is G7's, so the pilot may run unbounded under the
+            # wall-clock stop rule, and only B0 may be evaluated.
+            if tuple(self.methods) != ("B0",):
+                raise ValueError("pilot mode evaluates only B0 (frozen §4.5; comparators need G2)")
+            for f in ("pilot_stop_seconds_patient", "pilot_stop_seconds_total"):
+                v = getattr(self, f)
+                if v is not None and (isinstance(v, bool) or not isinstance(v, int) or v < 1):
+                    raise ValueError(f"{f} must be a positive integer or None")
         if self.lipid_mode != "maintain":
             raise ValueError("M6.3-1 supports only the frozen primary lipid_mode='maintain'")
         if not self.m5_c_values:

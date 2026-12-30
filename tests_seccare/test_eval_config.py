@@ -22,7 +22,7 @@ def test_main_mode_requires_explicit_budget():
 
 
 @pytest.mark.parametrize("bad", [dict(scenario_budget=0), dict(scenario_budget=True), dict(methods=("B5",)),
-                                 dict(methods=()), dict(mode="pilot"), dict(lipid_mode="target"),
+                                 dict(methods=()), dict(mode="dry-run"), dict(lipid_mode="target"),
                                  dict(m5_c_values=())])
 def test_invalid_configs_rejected(bad):
     with pytest.raises(ValueError):

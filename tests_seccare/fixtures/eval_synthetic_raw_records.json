@@ -1,0 +1,1080 @@
+{
+ "synthetic_dataset": true,
+ "description": "M6.3-2 synthetic raw NHANES-shaped records for software tests. Invented values; not real persons, not NHANES data, not clinical validation. Ingredient categories use the synthetic vocabulary in sec_care/eval/mapping.py (CATEGORIES).",
+ "records": [
+  {
+   "record_id": "syn-r01",
+   "synthetic": true,
+   "description": "untreated male, all core inputs, known non-dialysis -> EVALUABLE (BP state 0)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r02",
+   "synthetic": true,
+   "description": "female 42, ACEi + amlodipine + atorvastatin, not pregnant -> EVALUABLE (AC, tier 1 assumed)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 42,
+     "RIAGENDR": 2,
+     "RIDEXPRG": 2
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "lisinopril",
+       "ingredients": [
+        {
+         "name": "lisinopril",
+         "category": "ACE_INHIBITOR"
+        }
+       ]
+      },
+      {
+       "RXDDRUG": "amlodipine",
+       "ingredients": [
+        {
+         "name": "amlodipine",
+         "category": "CCB"
+        }
+       ]
+      },
+      {
+       "RXDDRUG": "atorvastatin",
+       "ingredients": [
+        {
+         "name": "atorvastatin",
+         "category": "STATIN"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r03",
+   "synthetic": true,
+   "description": "sacubitril/valsartan -> NON_REPRESENTABLE (ARNI)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "sacubitril; valsartan",
+       "ingredients": [
+        {
+         "name": "sacubitril",
+         "category": "OTHER_ANTIHYPERTENSIVE"
+        },
+        {
+         "name": "valsartan",
+         "category": "ARB"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r04",
+   "synthetic": true,
+   "description": "fenofibric acid -> NON_REPRESENTABLE (fibrate agent not in M1)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "fenofibric acid",
+       "ingredients": [
+        {
+         "name": "fenofibric acid",
+         "category": "FIBRATE"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r05",
+   "synthetic": true,
+   "description": "metformin + empagliflozin -> NON_REPRESENTABLE (glycemic regimen outside model)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 7.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 1
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "metformin",
+       "ingredients": [
+        {
+         "name": "metformin",
+         "category": "BIGUANIDE"
+        }
+       ]
+      },
+      {
+       "RXDDRUG": "empagliflozin",
+       "ingredients": [
+        {
+         "name": "empagliflozin",
+         "category": "SGLT2_INHIBITOR"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r06",
+   "synthetic": true,
+   "description": "borderline diabetes (DIQ010=3) on metformin -> EVALUABLE, diabetes_dx UNKNOWN",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 6.0
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 3
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "metformin",
+       "ingredients": [
+        {
+         "name": "metformin",
+         "category": "BIGUANIDE"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r07",
+   "synthetic": true,
+   "description": "medication use don't know, SBP >= 130 -> eligible, INSUFFICIENT_INFORMATION",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 9,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r08",
+   "synthetic": true,
+   "description": "medication use don't know, SBP < 130 -> ELIGIBILITY_UNDETERMINED",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 122,
+     "BPXOSY2": 124,
+     "BPXOSY3": 120,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 9,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r09",
+   "synthetic": true,
+   "description": "SBP < 130, no medication -> excluded NOT_BP_RELEVANT",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 122,
+     "BPXOSY2": 124,
+     "BPXOSY3": 120,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r10",
+   "synthetic": true,
+   "description": "age 80 (top-coded) -> excluded AGE_OUT_OF_RANGE",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 80,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r11",
+   "synthetic": true,
+   "description": "interviewed only -> excluded NOT_EXAMINED",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 1,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r12",
+   "synthetic": true,
+   "description": "TC missing -> excluded MISSING_TC",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {},
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r13",
+   "synthetic": true,
+   "description": "SBP readings present, no DBP reading (allowed by NCHS edits) -> excluded NO_VALID_BP",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r14",
+   "synthetic": true,
+   "description": "beta-blocker, SBP < 130 -> eligible via medication; NON_REPRESENTABLE",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 124,
+     "BPXOSY2": 126,
+     "BPXOSY3": 122,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "metoprolol",
+       "ingredients": [
+        {
+         "name": "metoprolol",
+         "category": "BETA_BLOCKER"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r15",
+   "synthetic": true,
+   "description": "unspecified statin product (c00173) -> EVALUABLE, tier 1 assumed, label STATIN_AGENT_UNSPECIFIED (D-M6.3-14)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "hmg-coa reductase inhibitors - unspecified",
+       "ingredients": [
+        {
+         "name": "unspecified",
+         "category": "STATIN_UNSPECIFIED"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r16",
+   "synthetic": true,
+   "description": "ACEi + ARB -> NON_REPRESENTABLE (not a canonical state)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "lisinopril",
+       "ingredients": [
+        {
+         "name": "lisinopril",
+         "category": "ACE_INHIBITOR"
+        }
+       ]
+      },
+      {
+       "RXDDRUG": "losartan",
+       "ingredients": [
+        {
+         "name": "losartan",
+         "category": "ARB"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r17",
+   "synthetic": true,
+   "description": "HDL missing -> excluded MISSING_HDL",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {},
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r18",
+   "synthetic": true,
+   "description": "dialysis skip (KIQ022=2), female 60 -> EVALUABLE with dialysis and pregnancy UNKNOWN",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 60,
+     "RIAGENDR": 2
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    }
+   }
+  },
+  {
+   "record_id": "syn-r19",
+   "synthetic": true,
+   "description": "ezetimibe -> NON_REPRESENTABLE (LIPID_AGENT_OUTSIDE_MODEL, D-M6.3-16)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 1,
+     "drugs": [
+      {
+       "RXDDRUG": "ezetimibe",
+       "ingredients": [
+        {
+         "name": "ezetimibe",
+         "category": "LIPID_OTHER"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "record_id": "syn-r20",
+   "synthetic": true,
+   "description": "SBP < 130, medication use unknown, BPQ050A = 1 -> eligible (BPQ), INSUFFICIENT_INFORMATION",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 122,
+     "BPXOSY2": 124,
+     "BPXOSY3": 120,
+     "BPXODI1": 78,
+     "BPXODI2": 76,
+     "BPXODI3": 77
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 9,
+     "drugs": []
+    },
+    "BPQ": {
+     "BPQ050A": 1
+    }
+   }
+  },
+  {
+   "record_id": "syn-r21",
+   "synthetic": true,
+   "description": "BPQ050A = 1 but no prescription use reported -> eligible by SBP, INSUFFICIENT_INFORMATION (BP_MEDICATION_SOURCES_DISCORDANT)",
+   "components": {
+    "DEMO": {
+     "RIDSTATR": 2,
+     "RIDAGEYR": 55,
+     "RIAGENDR": 1
+    },
+    "BPXO": {
+     "BPXOSY1": 150,
+     "BPXOSY2": 148,
+     "BPXOSY3": 152,
+     "BPXODI1": 92,
+     "BPXODI2": 90,
+     "BPXODI3": 94
+    },
+    "TCHOL": {
+     "LBXTC": 210
+    },
+    "HDL": {
+     "LBDHDD": 50
+    },
+    "GHB": {
+     "LBXGH": 5.4
+    },
+    "BIOPRO": {
+     "LBXSCR": 0.9,
+     "LBXSKSI": 4.3,
+     "LBXSATSI": 22
+    },
+    "DIQ": {
+     "DIQ010": 2
+    },
+    "KIQ_U": {
+     "KIQ022": 1,
+     "KIQ025": 2
+    },
+    "RXQ_RX": {
+     "RXDUSE": 2,
+     "drugs": []
+    },
+    "BPQ": {
+     "BPQ050A": 1
+    }
+   }
+  }
+ ]
+}

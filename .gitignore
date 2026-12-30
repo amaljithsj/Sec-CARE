@@ -52,3 +52,6 @@ Thumbs.db
 research-state.md
 skills-lock.json
 
+
+# NHANES raw and processed data (never committed; public-use files re-downloadable, hashes in the manifest)
+data/
